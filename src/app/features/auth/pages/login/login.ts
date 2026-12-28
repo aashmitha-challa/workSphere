@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
-import {FormBuilder, FormGroup, Validators, ReactiveFormsModule} from "@angular/forms";
+import {FormBuilder, Validators, ReactiveFormsModule} from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {Toast, ToastType} from "../../../../shared/components/toast/toast";
+import {AuthLayouts} from "../../../../layouts/auth-layouts/auth-layouts";
 
 @Component({
-  imports: [ReactiveFormsModule, CommonModule, RouterLink, Toast],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, Toast, AuthLayouts],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -13,7 +14,7 @@ import {Toast, ToastType} from "../../../../shared/components/toast/toast";
 export class Login {
   private readonly fb = inject(FormBuilder);
   showPassword:boolean=false;
-  toastMessage = '';
+  toastMessage : string | null = null;
   toastType: ToastType = 'info';
   readonly loginForm=this.fb.nonNullable.group({
       email:['',[Validators.required, Validators.email]],

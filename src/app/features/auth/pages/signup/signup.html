@@ -1,1 +1,281 @@
-<p>signup works!</p>
+
+<app-toast
+  *ngIf="toastMessage"
+  [message]="toastMessage"
+  [type]="toastType"
+  (dismissed)="clearToast()"
+></app-toast>
+
+<app-auth-layouts>
+  <div auth-brand-content class="brand-content signup-brand-content">
+    <h1>
+      Start building
+      <span>better workspaces.</span>
+    </h1>
+    <p class="brand-description">
+      Bring your people, projects, and productivity together.
+      Create your WorkSphere account and get started.
+    </p>
+
+    <div class="signup-benefits">
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Manage projects and teams in one place</span>
+      </div>
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Track tasks and team productivity</span>
+      </div>
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Make smarter decisions with AI insights</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="signup-form-container">
+
+    <div class="form-header">
+      <h2>Create your account</h2>
+      <p>
+        Get started with WorkSphere today.
+        It only takes a minute.
+      </p>
+    </div>
+
+    <form
+      [formGroup]="signupForm"
+      (ngSubmit)="onSignup()"
+      novalidate
+    >
+
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          class="form-control"
+        />
+        <div class="error-container">
+          <small
+          id="fullName-error"
+          class="error-message"
+          *ngIf="fullName.touched && fullName.hasError('required')"
+        >
+          Full name is required.
+        </small>
+        <small
+          class="error-message"
+          *ngIf="fullName.touched && fullName.hasError('minlength')"
+        >
+          Name must contain at least 3 characters.
+        </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Work email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@company.com"
+          autocomplete="email"
+          class="form-control"
+        />
+        <div class="error-container">
+          <small
+            id="email-error"
+            class="error-message"
+            *ngIf="email.touched && email.hasError('required')"
+          >
+            Email is required.
+          </small>
+          <small
+            class="error-message"
+            *ngIf="email.touched && email.hasError('email')"
+          >
+            Please enter a valid email address.
+          </small>
+        </div>
+      </div>
+
+
+      <div class="form-group">
+        <label for="company">Company name</label>
+        <input
+          id="company"
+          type="text"
+          formControlName="company"
+          placeholder="Enter your company name"
+          autocomplete="organization"
+          class="form-control"
+        />
+        <div class="error-container">
+          <small
+            id="company-error"
+            class="error-message"
+            *ngIf="company.touched && company.hasError('required')"
+          >
+            Company name is required.
+          </small>
+          <small
+            class="error-message"
+            *ngIf="company.touched && company.hasError('minlength')"
+          >
+            Company name must contain at least 2 characters.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            class="form-control"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            [attr.aria-invalid]="password.invalid && password.touched"
+            aria-describedby="password-error"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword"
+          >
+            <img
+              [src]="showPassword
+                ? 'assets/images/eye-off.svg'
+                : 'assets/images/eye.svg'"
+              alt=""
+              width="22"
+              height="22"
+            />
+          </button>
+        </div>
+        <span class="field-hint">
+          Use at least 8 characters.
+        </span>
+        <div class="error-container">
+          <small
+            id="password-error"
+            class="error-message"
+            *ngIf="password.touched && password.hasError('required')"
+          >
+            Password is required.
+          </small>
+          <small
+            class="error-message"
+            *ngIf="password.touched && password.hasError('minlength')"
+          >
+            Password must be at least 8 characters long.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-wrapper">
+          <input
+            id="confirmPassword"
+            class="form-control"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            [attr.aria-invalid]="confirmPassword.invalid && confirmPassword.touched"
+            aria-describedby="confirmPassword-error"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword"
+          >
+            <img
+              [src]="showPassword
+                ? 'assets/images/eye-off.svg'
+                : 'assets/images/eye.svg'"
+              alt=""
+              width="22"
+              height="22"
+            />
+          </button>
+        </div>
+        <div class="error-container">
+          <small
+            id="confirmPassword-error"
+            class="error-message"
+            *ngIf="confirmPassword.touched && confirmPassword.hasError('required')"
+          >
+            Confirm password is required.
+          </small>
+          <small
+            class="error-message"
+            *ngIf="confirmPassword.touched && !confirmPassword.hasError('required') && signupForm.hasError('passwordMismatch')"
+          >
+            Passwords do not match.
+          </small>
+        </div>
+      </div>
+
+      <div class="terms-section">
+        <input
+          id="agreeToTerms"
+          type="checkbox"
+          formControlName="agreeToTerms"
+        />
+        <label for="agreeToTerms" class="terms-label">
+          I agree to the
+          <a routerLink="/terms">Terms of Service</a>
+          and
+          <a routerLink="/privacy">Privacy Policy</a>.
+        </label>
+      </div>
+      <div class="error-container">
+        <small
+          class="error-message"
+          *ngIf="agreeToTerms.touched && agreeToTerms.hasError('required')"
+        >
+          You must agree to the terms and privacy policy.
+        </small>
+      </div>
+
+
+      <button
+        type="submit"
+        class="login-button signup-button"
+        [disabled]="isSubmitting"
+      >
+        {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+      </button>
+
+    </form>
+
+    <div class="signup-section">
+      <p>
+        Already have an account?
+        <a routerLink="/auth/login">Sign in</a>
+      </p>
+    </div>
+
+    <footer class="signup-footer">
+      <p>© 2026 WorkSphere.</p>
+      <span>
+        Built for smarter teamwork.
+      </span>
+    </footer>
+
+  </div>
+
+</app-auth-layouts>
