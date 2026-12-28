@@ -1,0 +1,33 @@
+
+<div class="auth-page">
+  <main class="auth-shell">
+
+    <section class="brand-panel">
+
+      <a class="brand-logo" routerLink="/" aria-label="WorkSphere AI home">
+        <img
+          src="assets/images/worksphere-ai-logo.svg"
+          alt="WorkSphere AI"
+          width="260"
+          height="48"
+        />
+      </a>
+
+      <div class="brand-content">
+        <ng-content select="[auth-brand-content]"></ng-content>
+      </div>
+
+      <div class="testimonial">
+        <ng-content select="[auth-brand-footer]"></ng-content>
+      </div>
+
+    </section>
+
+    <section class="form-panel">
+      <div class="form-container">
+        <ng-content></ng-content>
+      </div>
+    </section>
+
+  </main>
+</div>

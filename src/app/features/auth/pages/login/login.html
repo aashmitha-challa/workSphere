@@ -1,0 +1,187 @@
+
+<app-toast
+  *ngIf="toastMessage"
+  [message]="toastMessage"
+  [type]="toastType"
+  (dismissed)="clearToast()"
+></app-toast>
+
+<app-auth-layouts>
+  <div auth-brand-content>
+    <h1>
+      The workspace where product, design and engineering
+      finally share one source of truth.
+    </h1>
+  </div>
+
+  <div auth-brand-footer>
+    <p class="testimonial-text">
+      "We cut our release cycle in half the moment we switched."
+    </p>
+    <div class="testimonial-author">
+      <div class="author-avatar" aria-hidden="true">
+        AC
+      </div>
+      <div class="author-details">
+        <strong>Aashmitha Challa</strong>
+        <span>Developer</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="form-header">
+    <h2>Welcome back</h2>
+    <p>
+      Sign in to your WorkSphere workspace.
+    </p>
+  </header>
+
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="login()"
+    novalidate
+  >
+
+    <div class="form-group">
+      <label for="email">
+        Work email
+      </label>
+      <input
+        id="email"
+        class="form-control"
+        type="email"
+        formControlName="email"
+        placeholder="you@company.com"
+        autocomplete="email"
+        maxlength="254"
+        [attr.aria-invalid]="email.invalid && email.touched"
+        aria-describedby="email-error"
+      />
+      <div class="error-container">
+        <span
+          id="email-error"
+          class="error-message"
+          *ngIf="email.touched && email.hasError('required')"
+        >
+          Work email is required.
+        </span>
+        <span
+          class="error-message"
+          *ngIf="email.touched && email.hasError('email')"
+        >
+          Please enter a valid email address.
+        </span>
+        <span
+          class="error-message"
+          *ngIf="email.touched && email.hasError('maxlength')"
+        >
+          Email cannot exceed 254 characters.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="label-row">
+        <label for="password">
+          Password
+        </label>
+        <a
+          routerLink="/forgot-password"
+          class="forgot-link"
+        >
+          Forgot password?
+        </a>
+      </div>
+
+      <div class="password-wrapper">
+        <input
+          id="password"
+          class="form-control"
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          maxlength="128"
+          [attr.aria-invalid]="password.invalid && password.touched"
+          aria-describedby="password-error"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="togglePassword()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          [attr.aria-pressed]="showPassword"
+        >
+          <img
+            [src]="showPassword
+              ? 'assets/images/eye-off.svg'
+              : 'assets/images/eye.svg'"
+            alt=""
+            width="22"
+            height="22"
+          />
+        </button>
+      </div>
+      <div class="error-container">
+        @if (password.touched && password.hasError('required')) {
+          <span id="password-error" class="error-message">
+            Password is required.
+          </span>
+        } @else if (password.touched && password.hasError('minlength')) {
+          <span id="password-error" class="error-message">
+            Password must contain at least 8 characters.
+          </span>
+        } @else if (password.touched && password.hasError('maxlength')) {
+          <span id="password-error" class="error-message">
+            Password cannot exceed 128 characters.
+          </span>
+        } @else if (password.touched && password.hasError('pattern')) {
+          <span id="password-error" class="error-message">
+            Include uppercase, lowercase, number, and special character.
+          </span>
+        }
+      </div>
+    </div>
+
+    <div class="remember-section">
+      <label class="remember-label">
+        <input
+          type="checkbox"
+          formControlName="rememberMe"
+        />
+        <span>Remember me</span>
+      </label>
+    </div>
+
+    <button
+      type="submit"
+      class="login-button"
+      [disabled]="isSubmitting"
+    >
+      <span>{{ isSubmitting ? 'Signing in...' : 'Sign in' }}</span>
+      <span class="button-arrow" aria-hidden="true">
+        →
+      </span>
+    </button>
+
+  </form>
+
+
+  <div class="signup-section">
+    <p>
+      New here?
+      <a routerLink="/signup">
+        Create an account
+      </a>
+    </p>
+  </div>
+
+
+  <footer class="login-footer">
+    <p>© 2026 WorkSphere AI</p>
+    <span>
+      Built for smarter teamwork.
+    </span>
+  </footer>
+
+</app-auth-layouts>

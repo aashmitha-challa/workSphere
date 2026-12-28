@@ -1,0 +1,279 @@
+
+<app-toast
+  *ngIf="toastMessage"
+  [message]="toastMessage"
+  [type]="toastType"
+  (dismissed)="clearToast()"
+></app-toast>
+
+<app-auth-layouts>
+  <div auth-brand-content class="brand-content signup-brand-content">
+    <h1>
+      Start building
+      <span>better workspaces.</span>
+    </h1>
+    <p class="brand-description">
+      Bring your people, projects, and productivity together.
+      Create your WorkSphere account and get started.
+    </p>
+
+    <div class="signup-benefits">
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Manage projects and teams in one place</span>
+      </div>
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Track tasks and team productivity</span>
+      </div>
+      <div class="signup-benefit">
+        <span class="signup-benefit-icon">✓</span>
+        <span>Make smarter decisions with AI insights</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="signup-form-container">
+
+    <div class="form-header">
+      <h2>Create your account</h2>
+      <p>
+        Get started with WorkSphere today.
+        It only takes a minute.
+      </p>
+    </div>
+
+    <form
+      [formGroup]="signupForm"
+      (ngSubmit)="onSignup()"
+      novalidate
+    >
+
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          maxlength="50"
+          class="form-control"
+          [attr.aria-invalid]="fullName.invalid && fullName.touched"
+          aria-describedby="fullName-error"
+        />
+        <div class="error-container">
+          @if (fullName.touched && fullName.hasError('required')) {
+            <span id="fullName-error" class="error-message">Full name is required.</span>
+          } @else if (fullName.touched && fullName.hasError('minlength')) {
+            <span id="fullName-error" class="error-message">Name must contain at least 3 characters.</span>
+          } @else if (fullName.touched && fullName.hasError('maxlength')) {
+            <span id="fullName-error" class="error-message">Name cannot exceed 50 characters.</span>
+          } @else if (fullName.touched && fullName.hasError('pattern')) {
+            <span id="fullName-error" class="error-message">Name can only contain letters and spaces.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Work email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@company.com"
+          autocomplete="email"
+          maxlength="254"
+          class="form-control"
+          [attr.aria-invalid]="email.invalid && email.touched"
+          aria-describedby="email-error"
+        />
+        <div class="error-container">
+          @if (email.touched && email.hasError('required')) {
+            <span id="email-error" class="error-message">Email is required.</span>
+          } @else if (email.touched && email.hasError('email')) {
+            <span id="email-error" class="error-message">Please enter a valid email address.</span>
+          } @else if (email.touched && email.hasError('maxlength')) {
+            <span id="email-error" class="error-message">Email cannot exceed 254 characters.</span>
+          }
+        </div>
+      </div>
+
+
+      <div class="form-group">
+        <label for="company">Company name</label>
+        <input
+          id="company"
+          type="text"
+          formControlName="company"
+          placeholder="Enter your company name"
+          autocomplete="organization"
+          maxlength="100"
+          class="form-control"
+          [attr.aria-invalid]="company.invalid && company.touched"
+          aria-describedby="company-error"
+        />
+        <div class="error-container">
+          @if (company.touched && company.hasError('required')) {
+            <span id="company-error" class="error-message">Company name is required.</span>
+          } @else if (company.touched && company.hasError('minlength')) {
+            <span id="company-error" class="error-message">Company name must contain at least 2 characters.</span>
+          } @else if (company.touched && company.hasError('maxlength')) {
+            <span id="company-error" class="error-message">Company name cannot exceed 100 characters.</span>
+          } @else if (company.touched && company.hasError('pattern')) {
+            <span id="company-error" class="error-message">Company name cannot be empty or whitespace only.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            class="form-control"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            maxlength="128"
+            [attr.aria-invalid]="password.invalid && password.touched"
+            aria-describedby="password-error"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword"
+          >
+            <img
+              [src]="showPassword
+                ? 'assets/images/eye-off.svg'
+                : 'assets/images/eye.svg'"
+              alt=""
+              width="22"
+              height="22"
+            />
+          </button>
+        </div>
+        <span class="field-hint">
+          Use at least 8 characters.
+        </span>
+        <div class="error-container">
+          @if (password.touched && password.hasError('required')) {
+            <span id="password-error" class="error-message">Password is required.</span>
+          } @else if (password.touched && password.hasError('minlength')) {
+            <span id="password-error" class="error-message">Password must be at least 8 characters long.</span>
+          } @else if (password.touched && password.hasError('maxlength')) {
+            <span id="password-error" class="error-message">Password cannot exceed 128 characters.</span>
+          } @else if (password.touched && password.hasError('pattern')) {
+            <span id="password-error" class="error-message">
+              Password must contain uppercase, lowercase, number, and special character.
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-wrapper">
+          <input
+            id="confirmPassword"
+            class="form-control"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            maxlength="128"
+            [attr.aria-invalid]="
+              confirmPassword.touched &&
+              (
+                confirmPassword.invalid ||
+                signupForm.hasError('passwordMismatch')
+              )
+            "
+            aria-describedby="confirmPassword-error"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword"
+          >
+            <img
+              [src]="showPassword
+                ? 'assets/images/eye-off.svg'
+                : 'assets/images/eye.svg'"
+              alt=""
+              width="22"
+              height="22"
+            />
+          </button>
+        </div>
+        <div class="error-container">
+          @if (confirmPassword.touched && confirmPassword.hasError('required')) {
+            <span id="confirmPassword-error" class="error-message">Confirm password is required.</span>
+          } @else if (confirmPassword.touched && confirmPassword.hasError('maxlength')) {
+            <span id="confirmPassword-error" class="error-message">Confirm password cannot exceed 128 characters.</span>
+          } @else if (confirmPassword.touched && signupForm.hasError('passwordMismatch')) {
+            <span id="confirmPassword-error" class="error-message">Passwords do not match.</span>
+          }
+        </div>
+      </div>
+
+      <div class="terms-section">
+        <input
+          id="agreeToTerms"
+          type="checkbox"
+          formControlName="agreeToTerms"
+          [attr.aria-invalid]="agreeToTerms.invalid && agreeToTerms.touched"
+          aria-describedby="agreeToTerms-error"
+        />
+        <label for="agreeToTerms" class="terms-label">
+          I agree to the
+          <a routerLink="/terms">Terms of Service</a>
+          and
+          <a routerLink="/privacy">Privacy Policy</a>.
+        </label>
+      </div>
+      <div class="error-container">
+        <span
+          id="agreeToTerms-error"
+          class="error-message"
+          *ngIf="agreeToTerms.touched && agreeToTerms.hasError('required')"
+        >
+          You must agree to the terms and privacy policy.
+        </span>
+      </div>
+
+
+      <button
+        type="submit"
+        class="login-button signup-button"
+        [disabled]="isSubmitting"
+      >
+        {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+      </button>
+
+    </form>
+
+    <div class="signup-section">
+      <p>
+        Already have an account?
+        <a routerLink="/auth/login">Sign in</a>
+      </p>
+    </div>
+
+    <footer class="signup-footer">
+      <p>© 2026 WorkSphere.</p>
+      <span>
+        Built for smarter teamwork.
+      </span>
+    </footer>
+
+  </div>
+
+</app-auth-layouts>
