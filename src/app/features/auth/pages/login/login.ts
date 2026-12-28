@@ -13,12 +13,13 @@ import {AuthLayouts} from "../../../../layouts/auth-layouts/auth-layouts";
 })
 export class Login {
   private readonly fb = inject(FormBuilder);
+  isSubmitting = false;
   showPassword:boolean=false;
   toastMessage : string | null = null;
   toastType: ToastType = 'info';
   readonly loginForm=this.fb.nonNullable.group({
-      email:['',[Validators.required, Validators.email]],
-      password:['',[Validators.required, Validators.minLength(6)]],
+      email:['',[Validators.required, Validators.email, Validators.maxLength(254)]],
+      password:['',[Validators.required, Validators.minLength(8), Validators.maxLength(128), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
       rememberMe: [false]
     });
 
@@ -33,6 +34,9 @@ export class Login {
   }
   login(): void {
     this.clearToast();
+    if (this.isSubmitting) {
+      return;
+    }
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       this.showToast(
@@ -41,7 +45,7 @@ export class Login {
       );
       return;
     }
-
+    this.isSubmitting = true;
     const formData = this.loginForm.getRawValue();
     console.log('Login:', formData);
     this.showToast(

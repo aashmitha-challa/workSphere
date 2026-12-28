@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Toast, ToastType } from '../../../../shared/components/toast/toast';
 import { AuthLayouts } from '../../../../layouts/auth-layouts/auth-layouts';
 import { CommonModule } from '@angular/common';
+import { passwordsMatchValidator } from  '../../../../shared/validators/password-match.validator';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, Toast, AuthLayouts, CommonModule],
@@ -19,27 +20,15 @@ export class Signup {
   toastType: ToastType = 'info';
   isSubmitting: boolean = false;
 
-  passwordMatchValidator: ValidatorFn = (
-    control: AbstractControl
-  ): ValidationErrors | null => {
-    const password = control.get('password')?.value;
-    const confirmPassword = control.get('confirmPassword')?.value;
-    if (!password || !confirmPassword) {
-      return null;
-    }
-    return password === confirmPassword
-      ? null
-      : { passwordMismatch: true };
-  };
 
   readonly signupForm = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.minLength(3)]],
-    email: ['', [Validators.required, Validators.email]],
-    company: ['', [Validators.required, Validators.minLength(2)]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
-    confirmPassword: ['', [Validators.required]],
+    fullName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50), Validators.pattern(/^(?=.*[a-zA-Z])[a-zA-Z ]+$/)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
+    company: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100), Validators.pattern(/^(?=.*\S).+$/)]],
+    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(128), Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)]],
+    confirmPassword: ['', [Validators.required, Validators.maxLength(128)]],
     agreeToTerms: [false, [Validators.requiredTrue]]
-  }, { validators: this.passwordMatchValidator });
+  }, { validators: passwordsMatchValidator });
 
   get fullName() {
     return this.signupForm.controls.fullName;
