@@ -1,0 +1,21 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" fill="none">
+  <defs>
+    <linearGradient id="brandGradient" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset=".55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M4 15H17L29 44L41 15H54L34 57H23L4 15Z" fill="url(#brandGradient)"/>
+  <path d="M36 44L49 15H62L44 57H34L36 44Z" fill="url(#brandGradient)"/>
+  <path d="M53 3L56 10L63 13L56 16L53 23L50 16L43 13L50 10L53 3Z" fill="#A855F7"/>
+
+  <text x="76" y="42" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#FFFFFF">
+    WorkSphere
+  </text>
+  <text x="238" y="42" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#A78BFA">
+    AI
+  </text>
+</svg>
